@@ -1,0 +1,719 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #ffb3d9 0%, #ff91c7 50%, #ff6bb3 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+    cursor: default;
+}
+
+/* Imut: elemen yang bisa diklik terasa hidup */
+button, .btn, .btn-continue, .photo-frame {
+    cursor: pointer;
+}
+
+/* ========== Slides ========== */
+.slide {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 20;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+.slide.slide-1.leave,
+.slide.slide-2.leave,
+.slide.slide-3.leave {
+    animation: slideOutLeft 0.5s ease forwards;
+}
+
+@keyframes slideOutLeft {
+    to {
+        opacity: 0;
+        transform: translateX(-30%);
+        visibility: hidden;
+    }
+}
+
+/* ========== Slide 1: Dear Chudlori ========== */
+.slide1-content {
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    animation: slide1Enter 1s ease-out;
+}
+
+@keyframes slide1Enter {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.photo-frame {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2), 0 0 0 4px rgba(255, 255, 255, 0.6);
+    border: 2px solid rgba(199, 21, 133, 0.25);
+    background: linear-gradient(145deg, #ffb3d9, #ff85b8);
+    flex-shrink: 0;
+}
+
+.slide-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.slide-photo.loaded {
+    opacity: 1;
+}
+
+.photo-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+}
+
+.slide-photo.loaded ~ .photo-placeholder,
+.photo-frame.has-photo .photo-placeholder {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.photo-frame:hover {
+    transform: scale(1.06) rotate(1deg);
+    box-shadow: 0 14px 48px rgba(0, 0, 0, 0.25), 0 0 0 4px rgba(255, 255, 255, 0.7);
+}
+
+.photo-frame:active {
+    transform: scale(1.02);
+}
+
+.photo-frame {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+/* Animasi lucu: foto sedikit naik-turun halus */
+.photo-frame {
+    animation: photoFloat 4s ease-in-out infinite;
+}
+@keyframes photoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+.photo-frame:hover {
+    animation: none;
+}
+
+.slide1-title {
+    font-family: 'Quicksand', 'Nunito', sans-serif;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+    margin-bottom: 16px;
+    letter-spacing: 0.02em;
+    animation: titleBounce 1.2s ease-out 0.3s both;
+}
+@keyframes titleBounce {
+    0% { opacity: 0; transform: translateY(-15px) scale(0.95); }
+    60% { opacity: 1; transform: translateY(4px) scale(1.02); }
+    80% { transform: translateY(-2px) scale(1); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+.slide1-desc {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.1);
+}
+.slide1-content::before,
+.slide1-content::after {
+    content: '🌹';
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.6;
+    top: 0;
+}
+.slide1-content::before { left: 10px; }
+.slide1-content::after { right: 10px; top: 0; }
+.slide1-content { position: relative; }
+
+.btn-continue {
+    font-family: 'Quicksand', 'Nunito', sans-serif;
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.95);
+    color: #c71585;
+    border: none;
+    padding: 14px 32px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.2s ease;
+}
+
+.btn-continue:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.2);
+    background: #fff;
+}
+
+.btn-continue:active {
+    transform: translateY(-1px) scale(0.98);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.slide1-hint {
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+    animation: hintPulse 2s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 0.5; }
+}
+
+/* ========== Slide 2: Rizky's Promises ========== */
+.slide2-content {
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    animation: slide1Enter 1s ease-out;
+    position: relative;
+}
+
+.slide2-content .photo-frame-slide2 {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 20px;
+}
+
+.slide2-title {
+    font-family: 'Quicksand', 'Nunito', sans-serif;
+    color: #fff;
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+    margin-bottom: 6px;
+    letter-spacing: 0.04em;
+}
+
+.slide2-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    font-style: italic;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.promises-box {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 24px 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    border: 2px solid rgba(199, 21, 133, 0.15);
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.promises-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 48px rgba(0, 0, 0, 0.12);
+}
+
+.promises-text {
+    color: #c71585;
+    font-size: 0.95rem;
+    line-height: 1.85;
+    margin: 0 0 10px 0;
+    padding-left: 0.5em;
+    opacity: 0;
+    animation: promiseFadeIn 0.5s ease forwards;
+}
+.promises-text:nth-child(1) { animation-delay: 0.1s; }
+.promises-text:nth-child(2) { animation-delay: 0.2s; }
+.promises-text:nth-child(3) { animation-delay: 0.3s; }
+.promises-text:nth-child(4) { animation-delay: 0.4s; }
+.promises-text:nth-child(5) { animation-delay: 0.5s; }
+.promises-text:nth-child(6) { animation-delay: 0.6s; }
+.promises-text:nth-child(7) { animation-delay: 0.7s; }
+@keyframes promiseFadeIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.promises-text:last-child {
+    margin-bottom: 0;
+}
+
+.slide2-content .btn-continue {
+    margin-bottom: 4px;
+}
+
+.slide2-content .slide1-hint {
+    margin-top: 12px;
+}
+
+/* ========== Slide 3: Can You Forgive Me ========== */
+.slide3-content {
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    animation: slide1Enter 1s ease-out;
+    position: relative;
+    padding: 0 16px;
+}
+
+.slide3-content .photo-frame-slide3 {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 18px;
+}
+
+.slide3-title {
+    font-family: 'Quicksand', 'Nunito', sans-serif;
+    color: #fff;
+    font-size: 1.85rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+}
+
+.slide3-subtitle {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1rem;
+    font-style: italic;
+    margin-bottom: 16px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.forgive-box {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 24px 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    border: 2px solid rgba(199, 21, 133, 0.15);
+    text-align: left;
+    max-height: 55vh;
+    overflow-y: auto;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.forgive-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 48px rgba(0, 0, 0, 0.12);
+}
+
+.forgive-box::-webkit-scrollbar {
+    width: 6px;
+}
+.forgive-box::-webkit-scrollbar-track {
+    background: rgba(255, 182, 193, 0.3);
+    border-radius: 10px;
+}
+.forgive-box::-webkit-scrollbar-thumb {
+    background: rgba(199, 21, 133, 0.35);
+    border-radius: 10px;
+}
+
+.forgive-text {
+    color: #c71585;
+    font-size: 0.98rem;
+    line-height: 1.8;
+    margin: 0 0 14px 0;
+}
+
+.forgive-text:last-child {
+    margin-bottom: 0;
+}
+
+.button-container-slide3 {
+    margin-top: 20px;
+    animation: fadeIn 0.6s ease-out 0.3s both;
+}
+
+@keyframes slide2Enter {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Floating hearts background */
+.heart {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 24px;
+    animation: float 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.heart-1 { left: 10%; top: 15%; animation-delay: 0s; }
+.heart-2 { left: 85%; top: 25%; animation-delay: 1s; }
+.heart-3 { left: 20%; top: 70%; animation-delay: 2s; }
+.heart-4 { left: 75%; top: 65%; animation-delay: 3s; }
+.heart-5 { left: 50%; top: 10%; animation-delay: 4s; }
+.heart-6 { left: 35%; top: 85%; animation-delay: 5s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+    50% { transform: translateY(-20px) rotate(10deg); opacity: 1; }
+}
+
+/* Floating roses motif */
+.rose {
+    position: absolute;
+    font-size: 22px;
+    animation: floatRose 7s ease-in-out infinite;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+}
+.rose-1 { left: 5%; top: 25%; animation-delay: 0.5s; }
+.rose-2 { right: 8%; top: 18%; animation-delay: 2s; }
+.rose-3 { left: 15%; bottom: 20%; animation-delay: 1s; }
+.rose-4 { right: 12%; bottom: 25%; animation-delay: 3.5s; }
+.rose-5 { left: 45%; top: 8%; animation-delay: 1.5s; }
+.rose-6 { right: 40%; bottom: 12%; animation-delay: 2.5s; }
+@keyframes floatRose {
+    0%, 100% { transform: translateY(0) rotate(-5deg); opacity: 0.75; }
+    50% { transform: translateY(-18px) rotate(8deg); opacity: 1; }
+}
+
+/* Music play/pause button */
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.95);
+    color: #c71585;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease;
+}
+.music-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+    background: #fff;
+}
+.music-btn:active {
+    transform: scale(0.95);
+}
+.music-btn.playing {
+    background: linear-gradient(135deg, #e91e63, #ff6090);
+    color: #fff;
+}
+.music-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+    position: absolute;
+}
+.music-icon-play { display: none; }
+.music-icon-pause { display: block; }
+.music-btn.paused .music-icon-play { display: block; }
+.music-btn.paused .music-icon-pause { display: none; }
+
+/* Elemen sparkle/heart yang dibuat JS */
+.floating-heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    font-size: 24px;
+    animation: heartFloat 1.2s ease-out forwards;
+    opacity: 1;
+}
+@keyframes heartFloat {
+    0% {
+        transform: translate(-50%, -50%) scale(0.3);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(1.2);
+        opacity: 0;
+    }
+}
+
+.container {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 24px;
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+.header {
+    margin-bottom: 28px;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-family: 'Quicksand', 'Nunito', sans-serif;
+    color: #fff;
+    font-size: 2.4rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.15);
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1.15rem;
+}
+
+.message-box {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    padding: 28px 24px;
+    margin-bottom: 32px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.message-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 48px rgba(0, 0, 0, 0.12);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message {
+    color: #c71585;
+    font-size: 1.05rem;
+    line-height: 1.75;
+}
+
+.button-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.8s ease-out 0.4s both;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.btn {
+    font-family: 'Quicksand', 'Nunito', sans-serif;
+    border: none;
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    min-width: 140px;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, #e91e63, #ff6090);
+    color: white;
+    box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
+    animation: yesGlow 2.5s ease-in-out infinite;
+}
+@keyframes yesGlow {
+    0%, 100% { box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4); }
+    50% { box-shadow: 0 6px 28px rgba(233, 30, 99, 0.55), 0 0 20px rgba(255, 105, 180, 0.3); }
+}
+
+.btn-yes:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 32px rgba(233, 30, 99, 0.5), 0 0 24px rgba(255, 105, 180, 0.35);
+    animation: none;
+}
+
+.btn-yes:active {
+    transform: scale(0.96);
+}
+
+.btn-no {
+    background: rgba(255, 255, 255, 0.9);
+    color: #c71585;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.btn-no:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-no:active {
+    transform: scale(0.97);
+}
+
+/* Wiggle lucu saat tombol Tidak diklik */
+.btn-no.wiggle {
+    animation: btnWiggle 0.5s ease;
+}
+@keyframes btnWiggle {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.05) rotate(-6deg); }
+    50% { transform: scale(1.05) rotate(6deg); }
+    75% { transform: scale(1.02) rotate(-3deg); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .music-btn {
+        bottom: 16px;
+        right: 16px;
+        width: 48px;
+        height: 48px;
+    }
+    .rose { font-size: 18px; }
+    .photo-frame {
+        width: 150px;
+        height: 150px;
+        margin-bottom: 20px;
+    }
+
+    .slide1-title {
+        font-size: 1.75rem;
+    }
+
+    .slide1-desc {
+        font-size: 1rem;
+        margin-bottom: 22px;
+    }
+
+    .slide1-hint {
+        font-size: 0.8rem;
+    }
+
+    .slide2-title {
+        font-size: 1.5rem;
+    }
+    .slide2-content .photo-frame-slide2 {
+        width: 140px;
+        height: 140px;
+    }
+    .promises-box {
+        padding: 20px 16px;
+    }
+    .promises-text {
+        font-size: 0.9rem;
+    }
+
+    .slide3-title {
+        font-size: 1.55rem;
+    }
+    .slide3-content .photo-frame-slide3 {
+        width: 130px;
+        height: 130px;
+    }
+    .slide3-subtitle {
+        font-size: 0.95rem;
+    }
+    .forgive-box {
+        padding: 20px 18px;
+        max-height: 45vh;
+    }
+    .forgive-text {
+        font-size: 0.92rem;
+    }
+    .button-container-slide3 {
+        margin-top: 16px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .message-box {
+        padding: 20px 18px;
+    }
+
+    .message {
+        font-size: 1rem;
+    }
+
+    .btn {
+        padding: 12px 24px;
+        font-size: 1rem;
+        min-width: 120px;
+    }
+}

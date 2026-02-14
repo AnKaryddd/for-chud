@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You — For Forgiving Me 💕</title>
+    <link rel="icon" href="title.kpg" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="yes_style.css">
+</head>
+<body>
+    <div class="bg-hearts">
+        <span class="bg-heart">💕</span>
+        <span class="bg-heart">💖</span>
+        <span class="bg-heart">💗</span>
+        <span class="bg-heart">💕</span>
+        <span class="bg-heart">💖</span>
+    </div>
+
+    <div class="container">
+        <div class="video-container">
+            <video width="100%" height="auto" controls style="border-radius: 20px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);">
+                <source src="kosyak.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <h1>Thank You — For Forgiving Me</h1>
+        <p class="subtitle">Thank you for opening your heart and giving me forgiveness.</p>
+
+        <div class="card">
+            <p class="message">I know it wasn't easy, and I don't take it lightly.</p>
+            <p class="message">I was wrong. I let my fears and past wounds affect the way I treated you — and that's something I fully take responsibility for.</p>
+            <p class="message">Your forgiveness means more than relief to me. It's a second chance to become better than the man I was when I hurt you. I won't waste it.</p>
+            <p class="message">From this moment forward, I choose to be more patient, more understanding, and more in control of my emotions — not just in words, but in actions.</p>
+        </div>
+
+        <div class="sign-block">
+            <p class="sign-text">You are important to me. And I will protect the trust you've given back— Rizky</p>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var hearts = ['💕', '💖', '💗', '❤️', '✨'];
+            document.body.addEventListener('click', function (e) {
+                var x = e.clientX, y = e.clientY;
+                for (var i = 0; i < 6; i++) {
+                    (function (j) {
+                        setTimeout(function () {
+                            var el = document.createElement('div');
+                            el.style.cssText = 'position:fixed;left:' + x + 'px;top:' + y + 'px;font-size:22px;pointer-events:none;z-index:999;animation:yesHeart 1s ease-out forwards;';
+                            el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                            document.body.appendChild(el);
+                            setTimeout(function () { el.remove(); }, 1000);
+                        }, j * 40);
+                    })(i);
+                }
+            });
+        })();
+    </script>
+    <style>
+        @keyframes yesHeart {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(-50%, -50%) translateY(-80px) scale(1.2); opacity: 0; }
+        }
+    </style>
+</body>
+</html>

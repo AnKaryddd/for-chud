@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dear Putri Padang</title>
+    <link rel="icon" href="title.jpeg" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Floating hearts & roses -->
+    <div class="heart heart-1">💕</div>
+    <div class="heart heart-2">💖</div>
+    <div class="heart heart-3">💗</div>
+    <div class="heart heart-4">💕</div>
+    <div class="heart heart-5">💖</div>
+    <div class="heart heart-6">💗</div>
+    <div class="rose rose-1">🌹</div>
+    <div class="rose rose-2">🌹</div>
+    <div class="rose rose-3">🌹</div>
+    <div class="rose rose-4">🌹</div>
+    <div class="rose rose-5">🌹</div>
+    <div class="rose rose-6">🌹</div>
+
+    <!-- Background music (taruh file lagu sebagai music.mp3 di folder ini) -->
+    <audio id="bgMusic" loop preload="metadata">
+        <source src="Sheila On 7 - Bila Kau Tak Disampingku (Official Audio).mp3" type="audio/mpeg">
+        <source src="Sheila On 7 - Bila Kau Tak Disampingku (Official Audio).mp3" type="audio/ogg">
+    </audio>
+    <button type="button" class="music-btn" id="musicBtn" title="Play / Pause music" aria-label="Play pause music">
+        <span class="music-icon music-icon-pause">⏸</span>
+        <span class="music-icon music-icon-play">▶</span>
+    </button>
+
+    <!-- Slide 1: Dear Chudlori -->
+    <section class="slide slide-1 active" id="slide1">
+        <div class="slide1-content">
+            <div class="photo-frame">
+                <img src="WhatsApp Image 2026-02-14 at 11.56.56 PM.jpeg" alt="Putri Padang" class="slide-photo" id="slidePhoto" />
+                <div class="photo-placeholder" id="photoPlaceholder">💕</div>
+            </div>
+            <h2 class="slide1-title">Dear Putri Padang</h2>
+            <p class="slide1-desc">I've been feeling really bad about what happened. I know I messed up, and seeing you upset is the last thing I ever want. 💔</p>
+            <button type="button" class="btn-continue" id="btnContinue">Listen to me?</button>
+            <p class="slide1-hint">tap anywhere to continue</p>
+        </div>
+    </section>
+
+    <!-- Slide 2: Rizky's Promises -->
+    <section class="slide slide-2" id="slide2">
+        <div class="slide2-content">
+            <div class="photo-frame photo-frame-slide2">
+                <img src="kocak.jpeg" alt="Rizky" class="slide-photo" id="slide2Photo" />
+                <div class="photo-placeholder">🌹</div>
+            </div>
+            <h2 class="slide2-title">RIZKY'S PROMISES</h2>
+            <p class="slide2-subtitle">A code I choose to live by.</p>
+            <div class="promises-box">
+                <p class="promises-text">I promise to take responsibility for my actions.</p>
+                <p class="promises-text">To control my emotions, not be controlled by them.</p>
+                <p class="promises-text">To respect your space, time, and feelings.</p>
+                <p class="promises-text">To rebuild trust through consistency, not words.</p>
+                <p class="promises-text">To learn from my mistakes and never repeat them.</p>
+                <p class="promises-text">To communicate honestly and clearly.</p>
+                <p class="promises-text">And to keep growing into a better man — every day.</p>
+            </div>
+            <button type="button" class="btn-continue" id="btnContinue2">Keep going...</button>
+            <p class="slide1-hint">tap anywhere to continue</p>
+        </div>
+    </section>
+
+    <!-- Slide 3: Can You Forgive Me (ganti slide Maafkan Aku) -->
+    <section class="slide slide-3" id="slide3">
+        <div class="slide3-content">
+            <div class="photo-frame photo-frame-slide3">
+                <img src="bubu-yier.gif" alt="Rizky" class="slide-photo" id="slide3Photo" />
+                <div class="photo-placeholder">💕</div>
+            </div>
+            <h2 class="slide3-title">Can You Forgive Me?</h2>
+            <p class="slide3-subtitle">I want to start by saying I'm sorry.</p>
+            <div class="forgive-box">
+                <p class="forgive-text">I was wrong. I let my fears and past disappointments affect the way I treated you, and that was unfair to you. I take full responsibility for it — no excuses.</p>
+                <p class="forgive-text">I'm not asking you to forget what happened instantly. I just want you to know that I realize my mistake and I'm working on becoming better than the man who hurt you.</p>
+                <p class="forgive-text">If one day you choose to forgive me, I'll be grateful.</p>
+                <p class="forgive-text">If you don't, I will still respect your decision.</p>
+                <p class="forgive-text">Either way, my apology is real.</p>
+            </div>
+            <div class="button-container button-container-slide3">
+                <button class="btn btn-yes" id="yesBtn">Maafin ya yii 💕</button>
+                <button class="btn btn-no" id="noBtn">Enggak!!! GAMAOK!!</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
